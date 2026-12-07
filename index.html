@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b67">
+<title>English Zero to Hero – Thư viện tiếng Anh giao tiếp miễn phí</title>
+<meta name="description" content="Thư viện tự học tiếng Anh giao tiếp miễn phí cho người mất gốc: từ vựng, mẫu câu, hội thoại, ngữ pháp, phát âm, lộ trình và bài luyện tập.">
+<style>
+:root{--navy:#123b67;--blue:#1769aa;--sky:#eaf4ff;--ink:#1d2939;--muted:#667085;--line:#e5eaf0;--bg:#f5f8fc;--green:#13845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#10345d,#1769aa);color:white;padding:30px max(20px,calc((100% - 1180px)/2))}
+header h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:0 0 10px}header p{margin:0;max-width:850px;color:#e5f2ff}
+.wrap{max-width:1180px;margin:22px auto;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #17324d0a}
+.stat{padding:15px}.stat b{display:block;color:var(--blue);font-size:24px}.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid #cbd8e6;background:white;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;color:var(--navy)}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.controls{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;padding:14px;margin-bottom:16px}.controls input,.controls select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:white}
+button{font:inherit}.sound{border:0;background:#e8f3ff;color:#12558c;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700}.sound:hover{background:#d6eaff}.sound:disabled{opacity:.5}
+.topicline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px}.topicline h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:16px}.card h3{font-size:19px;margin:0 0 4px;color:#123b67}.ipa{color:#7b4ba1;font-family:Arial,sans-serif;margin:2px 0 8px}.meaning{font-weight:700;margin:6px 0}.example{background:#f6f9fc;border-left:3px solid #8bb9e5;padding:9px 11px;border-radius:5px;margin-top:10px}.example em{display:block;color:#344054;font-style:normal}.example small{color:var(--muted)}
+.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.pill{font-size:11px;color:#1769aa;background:#edf6ff;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px}.pager button{padding:8px 13px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer}.pager button:disabled{opacity:.4;cursor:not-allowed}
+.grammar-intro{background:#eef6ff;border:1px solid #cfe3f8;border-radius:12px;padding:15px;margin:12px 0 16px}.grammar-card h3{margin-bottom:8px}.grammar-card h4{color:#1769aa;margin:14px 0 5px;font-size:15px}.grammar-card ul{padding-left:20px;margin:6px 0}.grammar-card li{margin:4px 0}.grammar-card .example{margin:7px 0}.grammar-card .formula{background:#f0f5fa;border-radius:8px;padding:10px 12px;font-weight:700;white-space:normal}.grammar-card .translation{color:#667085;font-size:13px}.grammar-card .subhead{font-weight:700;color:#344054;margin-top:8px}.grammar-card{padding:18px}.grammar-card .pill{display:inline-block;margin-bottom:8px}.notice{background:#fff8e8;border:1px solid #f1d89d;padding:12px 14px;border-radius:10px;color:#72520d;font-size:13px;margin:16px 0}
+
+
+.catalog{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0 18px}
+.catalog h2{margin:0 0 6px;color:var(--navy);font-size:21px}
+.catalog-intro{color:var(--muted);margin:0 0 13px;font-size:14px}
+.catalog-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.catalog-group{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfdff}
+.catalog-group h3{margin:0 0 8px;color:var(--blue);font-size:15px}
+.catalog-links{display:flex;flex-wrap:wrap;gap:6px}
+.catalog-link{border:1px solid #cbd8e6;background:#fff;color:var(--navy);border-radius:8px;padding:7px 9px;font-size:13px;cursor:pointer;text-align:left}
+.catalog-link:hover,.catalog-link:focus{background:#eaf4ff;border-color:#8bb9e5}
+.catalog-link.selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+.catalog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.catalog-actions button{border:0;background:#eaf4ff;color:#12558c;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hero-actions span{background:#ffffff20;border:1px solid #ffffff50;padding:6px 11px;border-radius:30px;font-size:13px}
+.learning-area{display:none}.learning-area.active{display:block}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.feature h3{margin:0 0 7px;color:var(--navy)}.feature p{margin:5px 0}.feature .tag{font-size:12px;color:var(--blue);font-weight:bold}.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lesson{background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px}.lesson h3{margin:0 0 6px;color:var(--navy)}.lesson button,.quiz-option{border:1px solid #cbd8e6;background:#f5f9ff;padding:9px 12px;border-radius:8px;cursor:pointer;margin:4px 4px 4px 0}.lesson button:hover,.quiz-option:hover{background:#e4f1ff}.quiz-box{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;max-width:760px}.quiz-option{display:block;width:100%;text-align:left}.quiz-option.correct{background:#e4f7ed;border-color:#13845b}.quiz-option.wrong{background:#fff0ee;border-color:#d65b4a}.progress-track{height:9px;background:#e9eef5;border-radius:20px;overflow:hidden}.progress-fill{height:100%;background:#1769aa;width:0}.tip{background:#fff8e8;border:1px solid #f1d89d;padding:13px;border-radius:10px;margin:12px 0}.grammar-area-wrap{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+@media(max-width:720px){.catalog-groups{grid-template-columns:1fr}.feature-grid,.lesson-list{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.wrap{margin-top:14px}header{padding-top:24px;padding-bottom:24px}}
+</style></head>
+<body>
+<header><h1>📘 English Zero to Hero – Tiếng Anh giao tiếp từ con số 0</h1><p>Thư viện học tiếng Anh miễn phí dành cho người mất gốc. Học từng bước, hiểu bằng tiếng Việt, luyện nghe – nói – đọc – viết và áp dụng ngay vào đời sống.</p>
+<div class="hero-actions"><span>✓ Không cần đăng nhập</span><span>✓ Học theo tốc độ riêng</span><span>✓ Có phát âm & bài tập</span></div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="stat"><b>100</b><span>Chủ đề giao tiếp được phân loại</span></div>
+ <div class="stat"><b>12 thì + 10 từ loại</b><span>Ngữ pháp căn bản, cấu trúc câu và ví dụ song ngữ</span></div>
+ <div class="stat"><b>Miễn phí</b><span>Tự học trên trình duyệt, không cần đăng nhập</span></div>
+</section>
+<nav class="tabs" aria-label="Chọn phần học">
+ <button class="tab active" data-part="vocab">1. Từ vựng</button><button class="tab" data-part="sentences">2. Câu giao tiếp</button><button class="tab" data-part="dialogues">3. Hội thoại</button><button class="tab" data-part="grammar">4. Ngữ pháp từ A–Z</button><button class="tab" data-part="roadmap">5. Lộ trình học</button><button class="tab" data-part="practice">6. Luyện tập</button><button class="tab" data-part="pronunciation">7. Phát âm</button>
+</nav>
+<section class="catalog" id="contentCatalog" aria-label="Danh mục nội dung học">
+ <h2>📚 Chọn nội dung muốn học</h2>
+ <p class="catalog-intro">Toàn bộ danh mục được hiển thị sẵn bên dưới. Bạn chỉ cần bấm vào chủ đề hoặc phần học; ô tìm kiếm chỉ là tùy chọn, không bắt buộc nhập gì.</p>
+ <div class="catalog-groups">
+  <div class="catalog-group"><h3>1. Từ vựng theo 100 chủ đề</h3><div class="catalog-links" id="topicCatalog"></div><div class="catalog-actions"><button type="button" onclick="chooseAllTopics()">Xem tất cả chủ đề</button></div></div>
+  <div class="catalog-group"><h3>2–3. Câu giao tiếp & hội thoại</h3><div class="catalog-links">
+   <button class="catalog-link" onclick="choosePart('sentences')">Mẫu câu giao tiếp</button>
+   <button class="catalog-link" onclick="choosePart('dialogues')">Hội thoại theo tình huống</button>
+   <button class="catalog-link" onclick="choosePart('pronunciation')">Luyện nghe và nhắc lại</button>
+  </div></div>
+  <div class="catalog-group"><h3>4. Ngữ pháp từ A–Z</h3><div class="catalog-links">
+   <button class="catalog-link" onclick="chooseGrammar('tenses')">12 thì tiếng Anh</button>
+   <button class="catalog-link" onclick="chooseGrammar('parts')">Các từ loại</button>
+   <button class="catalog-link" onclick="chooseGrammar('structures')">Cấu trúc câu thông dụng</button>
+   <button class="catalog-link" onclick="chooseGrammar('all')">Toàn bộ ngữ pháp</button>
+  </div></div>
+  <div class="catalog-group"><h3>5. Lộ trình học</h3><div class="catalog-links"><button class="catalog-link" onclick="choosePart('roadmap')">Lộ trình 30 ngày</button></div></div>
+  <div class="catalog-group"><h3>6. Bài luyện tập</h3><div class="catalog-links"><button class="catalog-link" onclick="choosePart('practice')">Bài kiểm tra kiến thức cơ bản</button></div></div>
+  <div class="catalog-group"><h3>7. Phát âm</h3><div class="catalog-links"><button class="catalog-link" onclick="choosePart('pronunciation')">Các câu luyện phát âm</button></div></div>
+ </div>
+</section>
+<section class="panel controls">
+ <input id="search" type="search" placeholder="Tìm từ, câu tiếng Anh hoặc nghĩa tiếng Việt..." aria-label="Tìm kiếm">
+ <select id="topic" aria-label="Chọn chủ đề"></select>
+ <select id="pageSize" aria-label="Số kết quả"><option value="48" selected>48 mục / trang</option><option value="100">100 mục / trang</option><option value="500">Hiển thị toàn bộ mục của chủ đề</option></select>
+</section>
+<div class="topicline"><h2 id="sectionTitle">Từ vựng theo chủ đề</h2><span id="count" class="muted"></span></div>
+<div id="results" class="grid" aria-live="polite"></div>
+<div class="pager" id="pager"><button id="prev">← Trước</button><span id="pageInfo" class="muted"></span><button id="next">Tiếp →</button></div>
+ <section id="grammarArea" hidden><div class="grammar-intro"><b>Học ngữ pháp theo lộ trình dễ hiểu</b><p>Phần này giải thích bằng tiếng Việt, có công thức, cách dùng, dấu hiệu nhận biết và ví dụ song ngữ. Với công thức, S = chủ ngữ, V = động từ nguyên mẫu, V2 = quá khứ đơn, V3 = quá khứ phân từ, O = tân ngữ.</p><p><b>Mẹo học:</b> Đọc định nghĩa → học công thức khẳng định/phủ định/câu hỏi → xem ví dụ → tự đặt 3 câu về bản thân.</p></div><div id="grammarResults" class="grid"></div></section>
+<section id="learningArea" class="learning-area"></section><div class="notice"><b>Lưu ý về phát âm:</b> Nút loa sử dụng tính năng đọc văn bản (Text-to-Speech) có sẵn trong trình duyệt/thiết bị. Giọng đọc và chất lượng có thể khác nhau tùy máy; hãy chọn giọng English (US/UK) trong cài đặt giọng nói của thiết bị nếu có. IPA là phiên âm tham khảo để luyện đọc.</div>
+</main>
+<footer>ENGLISH ZERO TO HERO · Thư viện học tập miễn phí. Tải tệp HTML về máy để sử dụng trực tiếp trên trình duyệt; chức năng phát âm cần trình duyệt hỗ trợ Speech Synthesis. Hãy học đều đặn và luyện nói thành tiếng mỗi ngày.</footer>
+<script>
+const topics = [
+"Chào hỏi và làm quen","Giới thiệu bản thân","Gia đình","Bạn bè","Quốc tịch và ngôn ngữ","Số đếm","Ngày tháng và thời gian","Màu sắc và hình dạng","Đồ vật trong nhà","Phòng khách","Phòng ngủ","Nhà bếp","Phòng tắm","Công việc","Nghề nghiệp","Văn phòng","Trường học","Lớp học","Môn học","Đồ dùng học tập","Thói quen hằng ngày","Buổi sáng","Buổi tối","Ăn uống","Bữa sáng","Bữa trưa","Bữa tối","Nhà hàng","Gọi món","Đồ uống","Mua sắm","Quần áo","Giày dép","Siêu thị","Giá cả và thanh toán","Ngân hàng","Bưu điện","Điện thoại","Internet","Mạng xã hội","Hỏi đường","Phương tiện giao thông","Xe buýt","Tàu hỏa","Máy bay","Sân bay","Khách sạn","Đặt phòng","Du lịch","Tham quan","Thời tiết","Mùa trong năm","Sức khỏe","Cơ thể người","Bệnh thông thường","Nhà thuốc","Khám bệnh","Thể thao","Tập thể dục","Sở thích","Âm nhạc","Phim ảnh","Sách và đọc sách","Nấu ăn","Dọn dẹp","Sửa chữa","Thú cưng","Động vật","Thiên nhiên","Môi trường","Cảm xúc","Tính cách","Miêu tả người","Miêu tả đồ vật","Vị trí","Phương hướng","Lời cảm ơn","Xin lỗi","Nhờ giúp đỡ","Đề nghị và yêu cầu","Đồng ý và từ chối","Lời mời","Cuộc hẹn","Sinh nhật","Ngày lễ","Tình huống khẩn cấp","An toàn","Thời gian rảnh","Kế hoạch tương lai","Quá khứ và kỷ niệm","So sánh","Số lượng","Điện và thiết bị","Dịch vụ khách hàng","Phỏng vấn","Tìm việc","Giao tiếp qua email","Giao tiếp qua video call","Thành phố và địa điểm","Ôn tập tổng hợp"
+];
+const vocab = [
+["hello","/həˈləʊ/","xin chào","Hello, my name is Anna.","Xin chào, tôi tên là Anna."],
+["goodbye","/ˌɡʊdˈbaɪ/","tạm biệt","Goodbye. See you tomorrow.","Tạm biệt. Hẹn gặp bạn ngày mai."],
+["please","/pliːz/","làm ơn, vui lòng","Please sit down.","Mời bạn ngồi."],
+["thanks","/θæŋks/","cảm ơn","Thanks for your help.","Cảm ơn vì sự giúp đỡ của bạn."],
+["sorry","/ˈsɒri/","xin lỗi","I'm sorry I'm late.","Tôi xin lỗi vì đến muộn."],
+["water","/ˈwɔːtə(r)/","nước","Can I have some water?","Cho tôi xin một ít nước được không?"],
+["food","/fuːd/","thức ăn","The food is delicious.","Món ăn rất ngon."],
+["friend","/frend/","bạn bè","She is my best friend.","Cô ấy là bạn thân nhất của tôi."],
+["family","/ˈfæməli/","gia đình","My family is very small.","Gia đình tôi có ít người."],
+["house","/haʊs/","ngôi nhà","Their house is near the park.","Nhà họ ở gần công viên."],
+["work","/wɜːk/","công việc; làm việc","I work from Monday to Friday.","Tôi làm việc từ thứ Hai đến thứ Sáu."],
+["school","/skuːl/","trường học","The school is next to the bank.","Trường học nằm cạnh ngân hàng."],
+["book","/bʊk/","quyển sách","This is an interesting book.","Đây là một quyển sách thú vị."],
+["coffee","/ˈkɒfi/","cà phê","I drink coffee every morning.","Tôi uống cà phê mỗi sáng."],
+["tea","/tiː/","trà","Would you like some tea?","Bạn có muốn uống trà không?"],
+["morning","/ˈmɔːnɪŋ/","buổi sáng","I exercise every morning.","Tôi tập thể dục mỗi sáng."],
+["today","/təˈdeɪ/","hôm nay","Today is a beautiful day.","Hôm nay là một ngày đẹp trời."],
+["tomorrow","/təˈmɒrəʊ/","ngày mai","I will call you tomorrow.","Tôi sẽ gọi cho bạn ngày mai."],
+["happy","/ˈhæpi/","vui vẻ, hạnh phúc","I am happy to see you.","Tôi rất vui khi gặp bạn."],
+["tired","/ˈtaɪəd/","mệt mỏi","I feel tired after work.","Tôi cảm thấy mệt sau giờ làm."],
+["beautiful","/ˈbjuːtɪfl/","đẹp","What a beautiful place!","Thật là một nơi tuyệt đẹp!"],
+["small","/smɔːl/","nhỏ","I live in a small apartment.","Tôi sống trong một căn hộ nhỏ."],
+["big","/bɪɡ/","to, lớn","They have a big garden.","Họ có một khu vườn lớn."],
+["buy","/baɪ/","mua","I want to buy a new phone.","Tôi muốn mua một chiếc điện thoại mới."],
+["price","/praɪs/","giá cả","What is the price of this bag?","Chiếc túi này giá bao nhiêu?"],
+["help","/help/","giúp đỡ","Can you help me, please?","Bạn có thể giúp tôi được không?"],
+["need","/niːd/","cần","I need a little more time.","Tôi cần thêm một chút thời gian."],
+["want","/wɒnt/","muốn","I want to learn English.","Tôi muốn học tiếng Anh."],
+["like","/laɪk/","thích","I like listening to music.","Tôi thích nghe nhạc."],
+["understand","/ˌʌndəˈstænd/","hiểu","I understand the question.","Tôi hiểu câu hỏi."]
+];
+const sentenceSeeds = [
+["How are you?","/haʊ ɑː juː/","Bạn khỏe không?","I'm fine, thank you.","Tôi khỏe, cảm ơn bạn."],
+["What is your name?","/wɒt ɪz jɔː neɪm/","Bạn tên là gì?","My name is Minh.","Tên tôi là Minh."],
+["Nice to meet you.","/naɪs tə miːt juː/","Rất vui được gặp bạn.","Nice to meet you, too.","Tôi cũng rất vui được gặp bạn."],
+["Where are you from?","/weər ɑː juː frɒm/","Bạn đến từ đâu?","I'm from Vietnam.","Tôi đến từ Việt Nam."],
+["Could you help me, please?","/kʊd juː help miː pliːz/","Bạn có thể giúp tôi được không?","Of course. What do you need?","Tất nhiên. Bạn cần gì?"],
+["How much is this?","/haʊ mʌtʃ ɪz ðɪs/","Cái này giá bao nhiêu?","It's ten dollars.","Nó có giá mười đô la."],
+["I don't understand.","/aɪ dəʊnt ˌʌndəˈstænd/","Tôi không hiểu.","Could you say that again?","Bạn có thể nói lại được không?"],
+["Please speak more slowly.","/pliːz spiːk mɔː ˈsləʊli/","Xin hãy nói chậm hơn.","Sure. No problem.","Được chứ. Không vấn đề gì."],
+["What time is it?","/wɒt taɪm ɪz ɪt/","Mấy giờ rồi?","It's half past seven.","Bây giờ là bảy giờ rưỡi."],
+["Where is the restroom?","/weər ɪz ðə ˈrestruːm/","Nhà vệ sinh ở đâu?","It's down the hall.","Nó ở cuối hành lang."],
+["I'd like a cup of coffee.","/aɪd laɪk ə kʌp əv ˈkɒfi/","Tôi muốn một tách cà phê.","Would you like milk?","Bạn có muốn thêm sữa không?"],
+["Can I have the menu, please?","/kæn aɪ hæv ðə ˈmenjuː pliːz/","Cho tôi xin thực đơn được không?","Here you are.","Của bạn đây."],
+["I'm just looking, thank you.","/aɪm dʒʌst ˈlʊkɪŋ θæŋk juː/","Tôi chỉ xem thôi, cảm ơn.","Let me know if you need help.","Hãy cho tôi biết nếu bạn cần giúp."],
+["What do you do?","/wɒt də juː duː/","Bạn làm nghề gì?","I'm a teacher.","Tôi là giáo viên."],
+["See you later.","/siː juː ˈleɪtə(r)/","Hẹn gặp lại sau nhé.","See you! Have a nice day.","Hẹn gặp! Chúc bạn một ngày tốt lành."]
+];
+const dialogueSeeds = [
+["At a coffee shop","Tại quán cà phê",[["Barista","Hello! What would you like?","/həˈləʊ wɒt wʊd juː laɪk/","Xin chào! Bạn muốn dùng gì?"],["Customer","I'd like a small latte, please.","/aɪd laɪk ə smɔːl ˈlɑːteɪ pliːz/","Tôi muốn một ly latte nhỏ."],["Barista","Would you like it hot or iced?","/wʊd juː laɪk ɪt hɒt ɔː aɪst/","Bạn muốn nóng hay lạnh?"],["Customer","Iced, please. How much is it?","/aɪst pliːz haʊ mʌtʃ ɪz ɪt/","Lạnh nhé. Bao nhiêu tiền vậy?"],["Barista","It's four dollars.","/ɪts fɔː ˈdɒləz/","Bốn đô la."]]],
+["Meeting someone new","Gặp người mới",[["Anna","Hi! I'm Anna. What's your name?","/haɪ aɪm ˈænə wɒts jɔː neɪm/","Chào! Tôi là Anna. Bạn tên gì?"],["Nam","I'm Nam. Nice to meet you.","/aɪm næm naɪs tə miːt juː/","Tôi là Nam. Rất vui được gặp bạn."],["Anna","Nice to meet you, too. Where are you from?","/naɪs tə miːt juː tuː weər ɑː juː frɒm/","Tôi cũng vậy. Bạn đến từ đâu?"],["Nam","I'm from Vietnam. How about you?","/aɪm frɒm ˌvjetˈnæm haʊ əˈbaʊt juː/","Tôi đến từ Việt Nam. Còn bạn?"],["Anna","I'm from Canada.","/aɪm frɒm ˈkænədə/","Tôi đến từ Canada."]]],
+["Asking for directions","Hỏi đường",[["Visitor","Excuse me. How can I get to the station?","/ɪkˈskjuːz miː haʊ kæn aɪ ɡet tə ðə ˈsteɪʃn/","Xin lỗi. Tôi có thể đến nhà ga bằng cách nào?"],["Local","Go straight and turn left.","/ɡəʊ streɪt ənd tɜːn left/","Đi thẳng rồi rẽ trái."],["Visitor","Is it far from here?","/ɪz ɪt fɑː frɒm hɪə/","Nó có xa đây không?"],["Local","No, it's about five minutes on foot.","/nəʊ ɪts əˈbaʊt faɪv ˈmɪnɪts ɒn fʊt/","Không, đi bộ khoảng năm phút."],["Visitor","Thank you very much!","/θæŋk juː ˈveri mʌtʃ/","Cảm ơn bạn rất nhiều!"]]],
+["At a restaurant","Tại nhà hàng",[["Waiter","Good evening. A table for two?","/ɡʊd ˈiːvnɪŋ ə ˈteɪbl fə tuː/","Chào buổi tối. Bàn cho hai người phải không?"],["Guest","Yes, please.","/jes pliːz/","Vâng, làm ơn."],["Waiter","Are you ready to order?","/ɑː juː ˈredi tə ˈɔːdə/","Quý khách sẵn sàng gọi món chưa?"],["Guest","I'd like chicken and rice.","/aɪd laɪk ˈtʃɪkɪn ənd raɪs/","Tôi muốn gà và cơm."],["Waiter","Certainly. Anything to drink?","/ˈsɜːtnli ˈeniθɪŋ tə drɪŋk/","Tất nhiên. Quý khách muốn uống gì không?"]]],
+["Making an appointment","Đặt lịch hẹn",[["Linh","Hello. Can I make an appointment?","/həˈləʊ kæn aɪ meɪk ən əˈpɔɪntmənt/","Xin chào. Tôi có thể đặt lịch hẹn không?"],["Staff","Of course. What day works for you?","/əv kɔːs wɒt deɪ wɜːks fə juː/","Được chứ. Ngày nào phù hợp với bạn?"],["Linh","Friday afternoon, if possible.","/ˈfraɪdeɪ ˌɑːftəˈnuːn ɪf ˈpɒsəbl/","Chiều thứ Sáu, nếu được."],["Staff","We have a time at three o'clock.","/wiː hæv ə taɪm æt θriː əˈklɒk/","Chúng tôi có lịch lúc ba giờ."],["Linh","That works. Thank you.","/ðæt wɜːks θæŋk juː/","Giờ đó được. Cảm ơn."]]]
+];
+const fillers = ["trong tình huống hằng ngày","khi giao tiếp với bạn bè","ở nơi làm việc","khi đi du lịch","trong cuộc sống gia đình"];
+function makeData(part, topicIndex, n){
+ const topic=topics[topicIndex], base=n% (part==="vocab"?vocab.length:part==="sentences"?sentenceSeeds.length:dialogueSeeds.length);
+ if(part==="vocab"){
+  const x=vocab[base]; return {title:x[0],ipa:x[1],meaning:x[2],example:x[3],translation:x[4],tag:topic,extra:`Từ này thường được dùng ${fillers[(topicIndex+n)%fillers.length]}.`};
+ }
+ if(part==="sentences"){
+  const x=sentenceSeeds[base]; return {title:x[0],ipa:x[1],meaning:x[2],example:x[3],translation:x[4],tag:topic,extra:`Mẫu câu hữu ích ${fillers[(topicIndex+n)%fillers.length]}.`};
+ }
+ const x=dialogueSeeds[base]; return {title:x[0],meaning:x[1],lines:x[2],tag:topic,extra:`Luyện nói theo vai và thay đổi thông tin cho phù hợp với ${topic.toLowerCase()}.`};
+}
+
+const tenses = [
+{title:"Hiện tại đơn (Present Simple)",definition:"Diễn tả thói quen, sự thật hiển nhiên, lịch trình hoặc trạng thái tương đối ổn định.",forms:["Khẳng định: S + V(s/es) + O. Với I/you/we/they dùng V nguyên mẫu; he/she/it thêm -s/-es.","Phủ định: S + do/does + not + V nguyên mẫu + O.","Nghi vấn: Do/Does + S + V nguyên mẫu + O?","Với động từ to be: S + am/is/are (+ ...); phủ định thêm not; câu hỏi đảo am/is/are lên trước S."],uses:["Thói quen: I get up at 6 every day. (Tôi thức dậy lúc 6 giờ mỗi ngày.)","Sự thật: Water boils at 100°C. (Nước sôi ở 100°C.)","Lịch cố định: The class starts at 8. (Lớp học bắt đầu lúc 8 giờ.)"],signals:"always, usually, often, sometimes, rarely, never, every day/week, on Mondays.",examples:["She works in a bank. — Cô ấy làm việc ở ngân hàng.","He doesn't drink coffee. — Anh ấy không uống cà phê.","Do you speak English? — Bạn có nói tiếng Anh không?"],note:"Chú ý: sau does/doesn't, động từ trở về nguyên mẫu: Does she work? (không dùng Does she works?)."},
+{title:"Hiện tại tiếp diễn (Present Continuous)",definition:"Diễn tả hành động đang xảy ra tại thời điểm nói, quanh thời điểm nói hoặc kế hoạch đã sắp xếp trong tương lai gần.",forms:["Khẳng định: S + am/is/are + V-ing.","Phủ định: S + am/is/are + not + V-ing.","Nghi vấn: Am/Is/Are + S + V-ing?"],uses:["Đang xảy ra: I am studying now. (Tôi đang học.)","Tạm thời: She is staying with her aunt this week. (Tuần này cô ấy đang ở nhà dì.)","Kế hoạch đã hẹn: We are meeting Tom tonight. (Tối nay chúng tôi gặp Tom.)"],signals:"now, right now, at the moment, currently, today, this week, Look!, Listen!",examples:["They are watching TV now. — Họ đang xem TV.","I am not working today. — Hôm nay tôi không làm việc.","Are you waiting for someone? — Bạn đang đợi ai à?"],note:"Một số động từ chỉ trạng thái thường không dùng tiếp diễn: know, believe, want, need, understand, love."},
+{title:"Hiện tại hoàn thành (Present Perfect)",definition:"Diễn tả việc đã xảy ra trong quá khứ nhưng còn liên hệ với hiện tại; trải nghiệm, kết quả hiện tại hoặc hành động bắt đầu trong quá khứ và còn tiếp tục.",forms:["Khẳng định: S + have/has + V3.","Phủ định: S + have/has + not + V3.","Nghi vấn: Have/Has + S + V3?"],uses:["Trải nghiệm (không nêu thời điểm cụ thể): I have visited Da Nang. (Tôi đã từng đến Đà Nẵng.)","Kết quả hiện tại: She has lost her key. (Cô ấy làm mất chìa khóa và hiện chưa có.)","Kéo dài đến nay: We have lived here for five years. (Chúng tôi sống ở đây được 5 năm.)"],signals:"already, just, yet, ever, never, recently, so far, since + mốc thời gian, for + khoảng thời gian.",examples:["I have just finished my homework. — Tôi vừa làm xong bài tập.","He hasn't called me yet. — Anh ấy vẫn chưa gọi cho tôi.","Have you ever tried sushi? — Bạn đã từng ăn sushi chưa?"],note:"Không dùng Present Perfect với mốc quá khứ đã kết thúc như yesterday, last year, in 2020; khi đó thường dùng Past Simple."},
+{title:"Hiện tại hoàn thành tiếp diễn (Present Perfect Continuous)",definition:"Nhấn mạnh quá trình hoặc thời lượng của hành động bắt đầu trong quá khứ và vẫn đang tiếp diễn, hoặc vừa kết thúc nhưng còn dấu hiệu.",forms:["Khẳng định: S + have/has + been + V-ing.","Phủ định: S + have/has + not + been + V-ing.","Nghi vấn: Have/Has + S + been + V-ing?"],uses:["Nhấn mạnh quá trình: I have been learning English for six months. (Tôi đã học tiếng Anh được sáu tháng.)","Giải thích dấu hiệu hiện tại: She is tired because she has been running. (Cô ấy mệt vì vừa chạy.)"],signals:"for, since, all day, lately, recently, how long.",examples:["It has been raining since morning. — Trời mưa từ sáng đến giờ.","Have you been waiting long? — Bạn đợi lâu chưa?"],note:"Thường dùng với động từ chỉ hoạt động; động từ trạng thái như know, own thường dùng Present Perfect đơn."},
+{title:"Quá khứ đơn (Past Simple)",definition:"Diễn tả hành động đã xảy ra và kết thúc tại một thời điểm hoặc giai đoạn xác định trong quá khứ.",forms:["Khẳng định: S + V2/ed + O.","Phủ định: S + did not + V nguyên mẫu + O.","Nghi vấn: Did + S + V nguyên mẫu + O?","To be: S + was/were; phủ định was/were not; câu hỏi Was/Were + S ...?"],uses:["Sự việc đã kết thúc: I watched a movie last night. (Tối qua tôi đã xem phim.)","Chuỗi hành động: He got up, took a shower and left. (Anh ấy thức dậy, tắm rồi đi.)","Thói quen cũ: We played outside when we were children. (Hồi nhỏ chúng tôi thường chơi bên ngoài.)"],signals:"yesterday, last night/week/year, ago, in 2019, when I was young.",examples:["She bought a new phone yesterday. — Hôm qua cô ấy mua điện thoại mới.","They didn't go to work. — Họ đã không đi làm.","Did you see him? — Bạn đã gặp anh ấy chưa?"],note:"Sau did/didn't dùng V nguyên mẫu. Học thuộc các động từ bất quy tắc thông dụng: go–went–gone, see–saw–seen, buy–bought–bought."},
+{title:"Quá khứ tiếp diễn (Past Continuous)",definition:"Diễn tả hành động đang diễn ra tại một thời điểm trong quá khứ hoặc đang diễn ra thì một hành động khác xen vào.",forms:["Khẳng định: S + was/were + V-ing.","Phủ định: S + was/were + not + V-ing.","Nghi vấn: Was/Were + S + V-ing?"],uses:["Đang diễn ra lúc đó: At 8 p.m., I was cooking. (Lúc 8 giờ tối tôi đang nấu ăn.)","Hành động nền + hành động xen vào: I was sleeping when you called. (Tôi đang ngủ thì bạn gọi.)","Hai hành động đồng thời: She was reading while he was studying. (Cô ấy đọc sách trong khi anh ấy học.)"],signals:"at 7 yesterday, at that time, while, when, all evening.",examples:["They were playing football at 5. — Lúc 5 giờ họ đang đá bóng.","Was it raining when you left? — Trời có đang mưa khi bạn rời đi không?"],note:"Thường dùng while với hành động đang diễn ra; when thường giới thiệu hành động xen vào, nhưng không phải quy tắc tuyệt đối."},
+{title:"Quá khứ hoàn thành (Past Perfect)",definition:"Diễn tả hành động xảy ra và hoàn tất trước một hành động hoặc thời điểm khác trong quá khứ.",forms:["Khẳng định: S + had + V3.","Phủ định: S + had not + V3.","Nghi vấn: Had + S + V3?"],uses:["Hành động xảy ra trước: The train had left before we arrived. (Tàu đã rời đi trước khi chúng tôi đến.)","Nguyên nhân trong quá khứ: She was sad because she had lost her wallet. (Cô ấy buồn vì đã làm mất ví.)"],signals:"before, after, by the time, already, just, never, until then.",examples:["I had finished dinner before he came. — Tôi đã ăn tối xong trước khi anh ấy đến.","Had they met before? — Trước đó họ đã gặp nhau chưa?"],note:"Dùng Past Perfect khi cần làm rõ hành động nào xảy ra trước trong quá khứ; không cần lạm dụng nếu thứ tự đã rõ."},
+{title:"Quá khứ hoàn thành tiếp diễn (Past Perfect Continuous)",definition:"Nhấn mạnh quá trình hoặc khoảng thời gian một hành động đã diễn ra trước một mốc/hành động trong quá khứ.",forms:["Khẳng định: S + had + been + V-ing.","Phủ định: S + had not + been + V-ing.","Nghi vấn: Had + S + been + V-ing?"],uses:["Nhấn mạnh thời lượng trước mốc quá khứ: He had been working for hours before he took a break. (Anh ấy đã làm việc nhiều giờ trước khi nghỉ.)","Giải thích nguyên nhân quá khứ: The ground was wet because it had been raining. (Mặt đất ướt vì trước đó trời đã mưa.)"],signals:"for, since, before, until, by the time, how long.",examples:["I had been studying for two hours when she arrived. — Tôi đã học được hai tiếng khi cô ấy đến.","Had you been waiting long? — Lúc đó bạn đã đợi lâu chưa?"],note:"Past Perfect nhấn mạnh kết quả/việc hoàn tất; Past Perfect Continuous nhấn mạnh quá trình/thời lượng."},
+{title:"Tương lai đơn (Future Simple)",definition:"Diễn tả dự đoán, quyết định ngay lúc nói, lời hứa, đề nghị hoặc sự việc sẽ xảy ra trong tương lai.",forms:["Khẳng định: S + will + V nguyên mẫu.","Phủ định: S + will not (won't) + V nguyên mẫu.","Nghi vấn: Will + S + V nguyên mẫu?"],uses:["Quyết định tức thời: I'll answer the phone. (Để tôi nghe điện thoại.)","Dự đoán/ý kiến: I think it will rain. (Tôi nghĩ trời sẽ mưa.)","Lời hứa: I will help you. (Tôi sẽ giúp bạn.)"],signals:"tomorrow, next week/month/year, soon, later, in the future, I think, probably, perhaps.",examples:["She will call you tonight. — Tối nay cô ấy sẽ gọi bạn.","We won't be late. — Chúng tôi sẽ không đến muộn.","Will you join us? — Bạn sẽ tham gia cùng chúng tôi chứ?"],note:"Will thường dùng cho quyết định tức thời/lời hứa/dự đoán. Kế hoạch đã định trước thường dùng be going to hoặc hiện tại tiếp diễn."},
+{title:"Tương lai tiếp diễn (Future Continuous)",definition:"Diễn tả hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai.",forms:["Khẳng định: S + will + be + V-ing.","Phủ định: S + will not + be + V-ing.","Nghi vấn: Will + S + be + V-ing?"],uses:["Đang diễn ra ở mốc tương lai: This time tomorrow, I'll be flying to Hanoi. (Giờ này ngày mai tôi sẽ đang bay đến Hà Nội.)","Hỏi lịch sự về kế hoạch: Will you be using the car tonight? (Tối nay bạn có dùng xe không?)"],signals:"at this time tomorrow, at 8 tomorrow, this time next week, all day tomorrow.",examples:["They will be studying at 9 p.m. — Họ sẽ đang học lúc 9 giờ tối.","I won't be working this weekend. — Cuối tuần này tôi sẽ không làm việc."],note:"Tập trung vào hành động đang diễn ra tại một thời điểm tương lai, không nhấn mạnh việc hoàn tất."},
+{title:"Tương lai hoàn thành (Future Perfect)",definition:"Diễn tả hành động sẽ hoàn tất trước một thời điểm hoặc hành động khác trong tương lai.",forms:["Khẳng định: S + will + have + V3.","Phủ định: S + will not + have + V3.","Nghi vấn: Will + S + have + V3?"],uses:["Hoàn tất trước hạn: I will have finished the report by Friday. (Tôi sẽ hoàn thành báo cáo trước thứ Sáu.)","Trước mốc tương lai: By 2030, they will have built the bridge. (Đến năm 2030, họ sẽ xây xong cây cầu.)"],signals:"by, by then, by the time, before, by tomorrow/next year.",examples:["She will have left by 6. — Cô ấy sẽ rời đi trước 6 giờ.","Will you have completed the course by June? — Bạn sẽ hoàn thành khóa học trước tháng Sáu chứ?"],note:"By thường mang nghĩa 'chậm nhất là/trước thời điểm'. Mệnh đề thời gian với by the time thường dùng hiện tại đơn để nói về tương lai."},
+{title:"Tương lai hoàn thành tiếp diễn (Future Perfect Continuous)",definition:"Nhấn mạnh khoảng thời gian một hành động sẽ tiếp diễn tính đến một mốc trong tương lai.",forms:["Khẳng định: S + will + have + been + V-ing.","Phủ định: S + will not + have + been + V-ing.","Nghi vấn: Will + S + have + been + V-ing?"],uses:["Nhấn mạnh thời lượng đến mốc tương lai: By July, I will have been working here for ten years. (Đến tháng Bảy, tôi sẽ làm ở đây được mười năm.)"],signals:"for + khoảng thời gian, by..., by the time..., by next month/year.",examples:["By 5 p.m., she will have been driving for six hours. — Đến 5 giờ chiều, cô ấy sẽ lái xe được sáu tiếng.","Next month, we will have been living here for a year. — Tháng tới chúng tôi sẽ sống ở đây tròn một năm."],note:"Thì này ít gặp trong giao tiếp cơ bản. Hãy ưu tiên nắm chắc 6 thì thông dụng trước, sau đó học thì này để diễn đạt thời lượng chính xác."}
+];
+const partsOfSpeech = [
+{title:"Đại từ (Pronouns)",definition:"Từ dùng thay cho danh từ/cụm danh từ để tránh lặp và chỉ người, vật hoặc sự việc.",forms:["Đại từ nhân xưng chủ ngữ: I, you, he, she, it, we, they — đứng trước động từ.","Đại từ tân ngữ: me, you, him, her, it, us, them — đứng sau động từ hoặc giới từ.","Tính từ sở hữu: my, your, his, her, its, our, their + danh từ.","Đại từ sở hữu: mine, yours, his, hers, ours, theirs — đứng độc lập, không kèm danh từ.","Đại từ phản thân: myself, yourself, himself, herself, itself, ourselves, themselves."],uses:["Thay danh từ đã được nhắc đến: Lan is kind. She is helpful. (Lan tốt bụng. Cô ấy hay giúp đỡ.)","Chỉ sở hữu: This is my book. The book is mine. (Đây là sách của tôi. Quyển sách là của tôi.)"],signals:"Xác định vai trò trong câu: chủ ngữ, tân ngữ hay sở hữu để chọn đúng dạng.",examples:["They know me. — Họ biết tôi.","This is her bag. — Đây là túi của cô ấy.","We did it ourselves. — Chúng tôi tự làm việc đó."],note:"Phân biệt her (tính từ sở hữu + danh từ hoặc đại từ tân ngữ) và hers (đại từ sở hữu đứng độc lập)."},
+{title:"Danh từ (Nouns)",definition:"Từ gọi tên người, vật, địa điểm, sự việc, ý tưởng hoặc khái niệm.",forms:["Danh từ thường làm chủ ngữ: N + V. Ví dụ: Students learn.","Làm tân ngữ: S + V + N. Ví dụ: I like music.","Sau mạo từ/từ hạn định/tính từ: a book, the house, my friend, beautiful flowers.","Danh từ đếm được có số ít/số nhiều: a cat → two cats; danh từ không đếm được: water, information, advice."],uses:["Danh từ chung/riêng: city / London; teacher / Ms Brown.","Danh từ cụ thể/trừu tượng: table / happiness.","Sở hữu: the student's book; my parents' house."],signals:"Có thể đi sau a/an/the, this/that, my/your, số đếm và tính từ; thường có dạng số nhiều -s/-es.",examples:["My brother is a doctor. — Anh trai tôi là bác sĩ.","I need some information. — Tôi cần một ít thông tin.","The children are playing. — Bọn trẻ đang chơi."],note:"Không dùng a/an trực tiếp với danh từ không đếm được. Một số danh từ không đếm được thường gặp: advice, furniture, information, homework."},
+{title:"Động từ (Verbs)",definition:"Từ diễn tả hành động, trạng thái hoặc sự tồn tại; là thành phần trung tâm của vị ngữ.",forms:["Câu cơ bản: S + V (+ O). Ví dụ: I read books.","Động từ to be: S + am/is/are/was/were + bổ ngữ.","Động từ thường: thay đổi theo thì và chủ ngữ (work/works/worked).","Động từ khuyết thiếu: modal + V nguyên mẫu (can swim, should study, must go)."],uses:["Động từ hành động: run, eat, write.","Động từ trạng thái: know, like, believe, belong.","Ngoại động từ cần tân ngữ: buy a book; nội động từ không cần tân ngữ: sleep."],signals:"Sau chủ ngữ thường có động từ; sau modal dùng động từ nguyên mẫu không to.",examples:["She speaks English. — Cô ấy nói tiếng Anh.","They are happy. — Họ vui vẻ.","You should drink more water. — Bạn nên uống thêm nước."],note:"Mỗi mệnh đề độc lập thường cần một động từ đã chia. Tránh viết thiếu động từ: 'She very kind' → 'She is very kind'."},
+{title:"Tính từ (Adjectives)",definition:"Từ mô tả đặc điểm, tính chất, trạng thái của người/vật/danh từ.",forms:["Đứng trước danh từ: adjective + noun (a beautiful flower).","Đứng sau động từ nối: S + be/look/feel/seem/become + adjective.","Sau các từ như something, anything, nothing: something interesting."],uses:["Miêu tả: a tall man (một người đàn ông cao).","Nêu cảm xúc/trạng thái: I am tired. (Tôi mệt.)","So sánh: taller, more beautiful, the best."],signals:"Thường đứng trước danh từ hoặc sau be, look, feel, sound, seem, become.",examples:["This is an easy lesson. — Đây là một bài học dễ.","You look happy. — Bạn trông có vẻ vui.","The red car is expensive. — Chiếc xe màu đỏ đắt tiền."],note:"Tính từ không thêm -s theo danh từ số nhiều: two beautiful houses (không phải beautifuls houses)."},
+{title:"Trạng từ (Adverbs)",definition:"Từ bổ nghĩa cho động từ, tính từ, trạng từ khác hoặc cả câu; thường diễn tả cách thức, thời gian, nơi chốn, tần suất, mức độ.",forms:["Cách thức: verb + adverb (speak slowly).","Tần suất: trước động từ thường (I often walk); sau be (She is always kind).","Mức độ: very/really/quite + adjective/adverb (very good, really quickly).","Trạng từ thời gian/nơi chốn thường ở cuối câu: I met him yesterday / Wait here."],uses:["Cách thức: carefully, quickly, well.","Tần suất: always, usually, often, sometimes, never.","Mức độ: very, too, quite, almost."],signals:"Nhiều trạng từ cách thức có đuôi -ly (slow → slowly), nhưng không phải tất cả: fast, hard, well.",examples:["He drives carefully. — Anh ấy lái xe cẩn thận.","I usually get up early. — Tôi thường dậy sớm.","She speaks English very well. — Cô ấy nói tiếng Anh rất tốt."],note:"Phân biệt good (tính từ) và well (trạng từ): a good singer; sing well. 'Hard' = chăm chỉ/mạnh; 'hardly' = hầu như không."},
+{title:"Giới từ (Prepositions)",definition:"Từ thể hiện quan hệ về thời gian, địa điểm, phương hướng, cách thức hoặc mối quan hệ giữa các thành phần.",forms:["Thời gian: at + giờ; on + ngày/thứ; in + tháng/năm/mùa/buổi.","Nơi chốn: at + điểm cụ thể; on + bề mặt; in + không gian/khu vực.","Cấu trúc: preposition + noun/pronoun/V-ing (interested in music; good at cooking)."],uses:["Thời gian: at 7 o'clock, on Monday, in July.","Nơi chốn: at school, on the table, in the room.","Hướng/quan hệ: to, from, with, for, about, between."],signals:"Giới từ thường đứng trước danh từ, đại từ tân ngữ hoặc V-ing.",examples:["The keys are on the table. — Chìa khóa ở trên bàn.","I was born in May. — Tôi sinh vào tháng Năm.","She is interested in learning English. — Cô ấy thích học tiếng Anh."],note:"Sau giới từ dùng danh từ/đại từ tân ngữ/V-ing, không dùng động từ nguyên mẫu trực tiếp."},
+{title:"Liên từ (Conjunctions)",definition:"Từ nối từ, cụm từ hoặc mệnh đề để thể hiện quan hệ ý nghĩa.",forms:["Đẳng lập: and (và), but (nhưng), or (hoặc), so (vì vậy), yet (tuy nhiên).","Phụ thuộc: because (bởi vì), although (mặc dù), if (nếu), when (khi), while (trong khi).","Cặp tương quan: both...and, either...or, neither...nor, not only...but also."],uses:["Nối ý bổ sung: I like tea and coffee. (Tôi thích trà và cà phê.)","Tương phản: He is tired, but he keeps working. (Anh ấy mệt nhưng vẫn làm.)","Nguyên nhân: I stayed home because it was raining. (Tôi ở nhà vì trời mưa.)"],signals:"Chọn liên từ theo quan hệ: bổ sung, lựa chọn, tương phản, nguyên nhân, điều kiện, thời gian.",examples:["Call me when you arrive. — Gọi tôi khi bạn đến.","Although it was late, we continued. — Mặc dù đã muộn, chúng tôi vẫn tiếp tục.","Study hard, so you can improve. — Hãy học chăm chỉ để tiến bộ."],note:"Không dùng because và so để nối cùng một quan hệ nguyên nhân-kết quả trong cùng cấu trúc chuẩn: Because it rained, we stayed home (không thêm so)."},
+{title:"Mạo từ (Articles) và từ hạn định",definition:"Từ đứng trước danh từ để xác định danh từ đó là đối tượng cụ thể hay chưa xác định.",forms:["a + danh từ đếm được số ít bắt đầu bằng âm phụ âm: a book, a university.","an + danh từ đếm được số ít bắt đầu bằng âm nguyên âm: an apple, an hour.","the + danh từ đã xác định/duy nhất/đã được nhắc đến: the sun, the book on the desk.","Không dùng mạo từ (zero article) khi nói chung về danh từ số nhiều/không đếm được: Books are useful; Water is important."],uses:["a/an: nhắc đến một đối tượng chưa xác định lần đầu.","the: người nghe biết rõ đối tượng nào; hoặc đối tượng duy nhất trong ngữ cảnh.","this/that/these/those, some/any, many/much cũng là từ hạn định."],signals:"Xem danh từ là số ít đếm được, số nhiều hay không đếm được; xét người nghe có biết rõ đối tượng không.",examples:["I saw a dog. The dog was friendly. — Tôi thấy một con chó. Con chó đó rất thân thiện.","She is an engineer. — Cô ấy là kỹ sư.","I love music. — Tôi yêu âm nhạc."],note:"Chọn a/an theo âm đầu, không chỉ theo chữ cái: an hour nhưng a university."},
+{title:"Số từ (Numerals)",definition:"Từ chỉ số lượng hoặc thứ tự.",forms:["Số đếm: one, two, three... dùng đếm số lượng (three books).","Số thứ tự: first, second, third... dùng chỉ thứ tự (the first day).","Cấu trúc số lượng: number + danh từ số nhiều với danh từ đếm được (two apples)."],uses:["Tuổi: I am twenty years old. (Tôi 20 tuổi.)","Ngày tháng/thứ tự: the second floor (tầng hai).","Giá/số lượng: two tickets, five dollars."],signals:"Số đếm trả lời How many?; số lượng với danh từ không đếm được thường dùng much/a little, không dùng trực tiếp one/two.",examples:["We have three children. — Chúng tôi có ba người con.","This is my first visit. — Đây là lần thăm đầu tiên của tôi."],note:"Sau số đếm lớn hơn one, danh từ đếm được thường ở dạng số nhiều."},
+{title:"Thán từ (Interjections)",definition:"Từ/cụm từ ngắn thể hiện cảm xúc hoặc phản ứng tức thời.",forms:["Thường đứng đầu câu và có dấu phẩy hoặc dấu chấm than: Oh!, Wow!, Oops!, Hey!","Không giữ vai trò ngữ pháp thiết yếu trong cấu trúc chính của câu."],uses:["Ngạc nhiên: Wow! That's amazing! (Ồ! Thật tuyệt!)","Đau/tiếc: Ouch! That hurts! (Ái! Đau quá!)","Nhận ra: Oh, I see. (Ồ, tôi hiểu rồi.)"],signals:"Thường xuất hiện trong hội thoại thân mật; dùng vừa phải để lời nói tự nhiên.",examples:["Oops! I made a mistake. — Ôi! Tôi mắc lỗi rồi.","Great! Let's go. — Tuyệt! Đi thôi."],note:"Trong văn viết trang trọng, hạn chế dùng thán từ."}
+];
+const sentenceStructures = [
+{title:"Trật tự câu cơ bản (S–V–O)",definition:"Câu tiếng Anh cơ bản thường theo trật tự Chủ ngữ + Động từ + Tân ngữ/Bổ ngữ.",forms:["S + V: Birds fly. (Chim bay.)","S + V + O: I like music. (Tôi thích âm nhạc.)","S + be + adjective/noun: She is kind / a teacher.","S + V + O + place/time: I study English at home every night."],uses:["Xác định ai/cái gì thực hiện hành động (S), hành động (V), đối tượng nhận hành động (O).","Tính từ thường đứng trước danh từ; trạng từ tần suất thường đứng trước động từ thường nhưng sau be."],signals:"Một câu hoàn chỉnh thường cần chủ ngữ và động từ đã chia.",examples:["My father cooks dinner every day. — Bố tôi nấu bữa tối mỗi ngày.","They are students. — Họ là học sinh."],note:"Không dịch từng chữ theo trật tự tiếng Việt; hãy xác định S và V trước."},
+{title:"Câu với There is / There are",definition:"Dùng để nói có/tồn tại người hoặc vật ở đâu đó.",forms:["There is + danh từ đếm được số ít/danh từ không đếm được.","There are + danh từ đếm được số nhiều.","Phủ định: There isn't / There aren't + ...","Câu hỏi: Is there / Are there + ...?"],uses:["There is a bank near my house. — Có một ngân hàng gần nhà tôi.","There are two books on the desk. — Có hai quyển sách trên bàn."],signals:"some, any, a/an, số đếm; hỏi số lượng bằng How many...?",examples:["Is there a bathroom here? — Ở đây có nhà vệ sinh không?","There isn't any milk. — Không còn chút sữa nào."],note:"Chọn is/are theo danh từ đứng sau."},
+{title:"Câu phủ định và câu hỏi với do/does/did",definition:"Dùng trợ động từ do/does/did để tạo phủ định và câu hỏi ở các thì đơn với động từ thường.",forms:["Hiện tại: S + don't/doesn't + V; Do/Does + S + V?","Quá khứ: S + didn't + V; Did + S + V?","Với be và modal, không dùng do: Are you ready? Can she swim?"],uses:["I don't like tea. — Tôi không thích trà.","Does he work here? — Anh ấy làm ở đây à?","They didn't call me. — Họ đã không gọi tôi."],signals:"Do/does cho hiện tại đơn; did cho quá khứ đơn.",examples:["Where do you live? — Bạn sống ở đâu?","Why didn't she come? — Tại sao cô ấy đã không đến?"],note:"Sau do/does/did luôn dùng động từ nguyên mẫu."},
+{title:"Câu hỏi WH- (WH Questions)",definition:"Câu hỏi lấy thông tin, thường bắt đầu bằng từ để hỏi.",forms:["What: cái gì; Where: ở đâu; When: khi nào; Why: tại sao; Who: ai; Which: cái nào; Whose: của ai; How: như thế nào.","WH + trợ động từ + S + V...? (Where do you work?)","WH + be + S...? (Where are you?)","Who làm chủ ngữ: Who called you? (Ai đã gọi bạn?)"],uses:["Hỏi thông tin cụ thể thay vì chỉ trả lời yes/no.","How kết hợp: how old, how often, how much, how many, how long, how far."],signals:"Từ để hỏi thường đứng đầu câu.",examples:["What do you do? — Bạn làm nghề gì?","How often do you exercise? — Bạn tập thể dục thường xuyên thế nào?","Where is the station? — Nhà ga ở đâu?"],note:"Nếu who/what là chủ ngữ, thường không cần do/does/did: Who lives here?" },
+{title:"Động từ khuyết thiếu (Modal verbs)",definition:"Động từ phụ trợ diễn đạt khả năng, lời khuyên, sự cần thiết, sự cho phép, dự đoán hoặc nghĩa vụ.",forms:["S + can/could/may/might/must/should/will/would + V nguyên mẫu.","Phủ định: modal + not + V; câu hỏi: Modal + S + V?","Không thêm -s vào modal: She can swim (không phải cans)."],uses:["can/could: khả năng hoặc yêu cầu lịch sự; may/might: khả năng/xin phép.","should: lời khuyên; must: sự cần thiết mạnh; have to: nghĩa vụ/hoàn cảnh bắt buộc.","would: yêu cầu/đề nghị lịch sự hoặc tình huống giả định."],signals:"Sau modal dùng V nguyên mẫu không to (ngoại lệ cấu trúc ought to, have to).",examples:["You should get some rest. — Bạn nên nghỉ ngơi.","Could you open the window? — Bạn có thể mở cửa sổ giúp tôi không?","I can speak a little English. — Tôi có thể nói một chút tiếng Anh."],note:"Mustn't = không được phép; don't have to = không cần thiết. Hai nghĩa này khác nhau."},
+{title:"Câu mệnh lệnh và yêu cầu lịch sự",definition:"Dùng để hướng dẫn, đề nghị, yêu cầu hoặc nhắc nhở.",forms:["Khẳng định: V nguyên mẫu + ... (Please sit down).","Phủ định: Don't + V nguyên mẫu (Don't worry).","Let's + V nguyên mẫu: cùng làm gì (Let's practice).","Yêu cầu lịch sự: Can/Could/Would you + V...?; Would you mind + V-ing...?"],uses:["Chỉ dẫn: Turn left. — Rẽ trái.","Đề nghị: Please wait here. — Vui lòng đợi ở đây.","Rủ cùng làm: Let's speak English. — Cùng nói tiếng Anh nhé."],signals:"Động từ nguyên mẫu ở đầu câu; chủ ngữ you thường được lược bỏ.",examples:["Please speak slowly. — Xin hãy nói chậm.","Don't be late. — Đừng đến muộn.","Would you mind helping me? — Bạn có phiền giúp tôi không?"],note:"Thêm please và dùng could/would giúp yêu cầu nhẹ nhàng, lịch sự hơn."},
+{title:"So sánh hơn và so sánh nhất",definition:"Dùng để so sánh đặc điểm giữa hai hoặc nhiều người/vật.",forms:["Tính từ ngắn: adj-er + than; the + adj-est.","Tính từ dài: more + adj + than; the most + adj.","Bằng nhau: as + adj + as; phủ định: not as/so + adj + as.","Bất quy tắc: good–better–best; bad–worse–worst; far–farther/further–farthest/furthest."],uses:["So sánh hai đối tượng: My bag is bigger than yours. — Túi tôi lớn hơn túi bạn.","So sánh nhất trong nhóm: She is the tallest in her class. — Cô ấy cao nhất lớp."],signals:"than trong so sánh hơn; the trong so sánh nhất; as...as trong so sánh bằng.",examples:["This book is more interesting than that one. — Quyển này thú vị hơn quyển kia.","Today is as hot as yesterday. — Hôm nay nóng bằng hôm qua."],note:"Không dùng đồng thời more và đuôi -er: more easier là sai; dùng easier."},
+{title:"Danh động từ và động từ nguyên mẫu (V-ing / to V)",definition:"Một số động từ theo sau bởi V-ing, một số theo sau bởi to V; một số có thể dùng cả hai với nghĩa khác nhau.",forms:["enjoy, avoid, finish, mind, suggest + V-ing.","want, need, hope, decide, plan, learn + to V.","Sau giới từ dùng V-ing: good at speaking; interested in learning.","Sau modal dùng V nguyên mẫu: can swim."],uses:["I enjoy reading. — Tôi thích đọc sách.","She wants to travel. — Cô ấy muốn đi du lịch.","He is good at cooking. — Anh ấy nấu ăn giỏi."],signals:"Ghi nhớ động từ đi kèm theo nhóm; tra từ điển khi không chắc.",examples:["They decided to leave early. — Họ quyết định rời đi sớm.","Would you mind opening the door? — Bạn có phiền mở cửa không?"],note:"Một số động từ đổi nghĩa: stop smoking (bỏ hút thuốc) / stop to smoke (dừng lại để hút thuốc)."},
+{title:"Câu điều kiện loại 0, 1, 2, 3",definition:"Câu điều kiện diễn tả kết quả phụ thuộc vào một điều kiện.",forms:["Loại 0 (sự thật/quy luật): If + hiện tại đơn, hiện tại đơn.","Loại 1 (có thể xảy ra): If + hiện tại đơn, will + V.","Loại 2 (giả định hiện tại/tương lai): If + quá khứ đơn, would + V.","Loại 3 (giả định trái quá khứ): If + had + V3, would have + V3."],uses:["If you heat ice, it melts. — Nếu làm nóng đá, nó tan.","If it rains, I'll stay home. — Nếu trời mưa, tôi sẽ ở nhà.","If I had more time, I would travel. — Nếu có nhiều thời gian hơn, tôi sẽ đi du lịch.","If she had studied, she would have passed. — Nếu cô ấy học, cô ấy đã thi đỗ."],signals:"If = nếu; unless = nếu không (mang nghĩa if...not).",examples:["Unless you hurry, you'll miss the bus. — Nếu không nhanh lên, bạn sẽ lỡ xe buýt."],note:"Trong câu điều kiện loại 1, mệnh đề if thường dùng hiện tại đơn, không dùng will ngay sau if."},
+{title:"Câu bị động (Passive Voice)",definition:"Nhấn mạnh người/vật chịu tác động của hành động thay vì người thực hiện.",forms:["Chung: S + be + V3 (+ by + tác nhân).","Hiện tại đơn: am/is/are + V3; quá khứ đơn: was/were + V3.","Hiện tại hoàn thành: have/has been + V3; tương lai đơn: will be + V3.","Động từ khuyết thiếu: modal + be + V3."],uses:["Khi không biết/không cần nêu người thực hiện: My bike was stolen. — Xe đạp tôi bị lấy mất.","Khi muốn nhấn mạnh kết quả/vật chịu tác động: English is spoken in many countries. — Tiếng Anh được nói ở nhiều quốc gia."],signals:"Be + V3; có thể có by + người/vật thực hiện.",examples:["The room is cleaned every day. — Căn phòng được dọn mỗi ngày.","The email will be sent tomorrow. — Email sẽ được gửi vào ngày mai."],note:"Khi đổi chủ động sang bị động, tân ngữ câu chủ động thành chủ ngữ câu bị động; giữ nguyên thì qua dạng be phù hợp."},
+{title:"Mệnh đề quan hệ (Relative Clauses)",definition:"Mệnh đề bổ sung thông tin cho danh từ đứng trước.",forms:["who: người (làm chủ ngữ/tân ngữ); whom: người (tân ngữ, trang trọng).","which: vật/sự việc; that: người/vật trong mệnh đề xác định.","whose: sở hữu; where: nơi chốn; when: thời gian.","Danh từ + đại từ quan hệ + mệnh đề."],uses:["The woman who lives next door is a doctor. — Người phụ nữ sống cạnh nhà là bác sĩ.","This is the book that I bought. — Đây là quyển sách tôi đã mua."],signals:"Đại từ quan hệ đứng ngay sau danh từ được bổ nghĩa.",examples:["I know a man whose son is a pilot. — Tôi biết một người đàn ông có con trai là phi công.","This is the café where we met. — Đây là quán cà phê nơi chúng ta gặp nhau."],note:"Không dùng that trong mệnh đề quan hệ không xác định có dấu phẩy."}
+];
+
+const state={part:"vocab",page:1,topic:"all",query:"",size:48};
+const $=id=>document.getElementById(id);
+function choosePart(part){
+ const b=document.querySelector(`.tab[data-part="${part}"]`);
+ if(b)b.click();
+ window.scrollTo({top:document.getElementById("sectionTitle")?.offsetTop||0,behavior:"smooth"});
+}
+function chooseGrammar(group){
+ choosePart("grammar");
+ $("topic").value=group;
+ state.topic=group;
+ renderGrammar();
+ window.scrollTo({top:document.getElementById("grammarArea").offsetTop-20,behavior:"smooth"});
+}
+function chooseAllTopics(){
+ choosePart("vocab");
+ $("topic").value="all";state.topic="all";state.page=1;render();
+ window.scrollTo({top:document.getElementById("controls").offsetTop-20,behavior:"smooth"});
+}
+function buildTopicCatalog(){
+ const host=$("topicCatalog");
+ if(!host)return;
+ host.innerHTML=topics.map((t,i)=>`<button type="button" class="catalog-link" onclick="chooseTopic(${i})">${String(i+1).padStart(2,"0")}. ${t}</button>`).join("");
+}
+function chooseTopic(i){
+ choosePart("vocab");
+ $("topic").value=String(i);state.topic=String(i);state.page=1;render();
+ document.querySelectorAll("#topicCatalog .catalog-link").forEach((b,j)=>b.classList.toggle("selected",j===i));
+ window.scrollTo({top:document.getElementById("controls").offsetTop-20,behavior:"smooth"});
+}
+function populateTopics(){ $("topic").innerHTML='<option value="all">Tất cả 100 chủ đề</option>'+topics.map((t,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")}. ${t}</option>`).join("");}
+function grammarItems(){const group=$("topic").value;let items=[];if(group==="all"||group==="tenses")items=items.concat(tenses.map(x=>({...x,group:"12 thì tiếng Anh"})));if(group==="all"||group==="parts")items=items.concat(partsOfSpeech.map(x=>({...x,group:"Từ loại"})));if(group==="all"||group==="structures")items=items.concat(sentenceStructures.map(x=>({...x,group:"Cấu trúc câu"})));const q=state.query.trim().toLowerCase();return q?items.filter(x=>[x.title,x.definition,x.group,x.forms.join(" "),x.uses.join(" "),x.signals,x.examples.join(" "),x.note].join(" ").toLowerCase().includes(q)):items;}
+function renderGrammar(){const items=grammarItems();$("grammarResults").innerHTML=items.map(x=>`<article class="card grammar-card"><span class="pill">${x.group}</span><h3>${x.title}</h3><p>${x.definition}</p><h4>Cấu trúc / công thức</h4><div class="formula">${x.forms.map(y=>`<div>${y}</div>`).join("")}</div><h4>Cách dùng</h4><ul>${x.uses.map(y=>`<li>${y}</li>`).join("")}</ul><h4>Trạng từ / dấu hiệu nhận biết</h4><p>${x.signals}</p><h4>Ví dụ minh họa</h4>${x.examples.map(y=>`<div class="example">${y.replace(" — ","<br><span class=\"translation\">")}${y.includes(" — ")?"</span>":""}</div>`).join("")}<div class="notice"><b>Ghi nhớ:</b> ${x.note}</div></article>`).join("")||'<div class="card">Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác.</div>';$("count").textContent=`${items.length} bài ngữ pháp`;}
+function setGrammarTopics(){ $("topic").innerHTML='<option value="all">Tất cả nội dung ngữ pháp</option><option value="tenses">12 thì tiếng Anh</option><option value="parts">Các từ loại</option><option value="structures">Cấu trúc câu</option>'; }
+function speak(text){if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ đọc văn bản. Hãy thử Chrome hoặc Edge.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.86;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en(-|_)/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+function allItems(){
+ const out=[]; const topicIndexes=state.topic==="all"?topics.map((_,i)=>i):[Number(state.topic)];
+ topicIndexes.forEach(ti=>{for(let n=0;n<100;n++){const d=makeData(state.part,ti,n);d.number=n+1;d.topicIndex=ti;out.push(d);}});
+ const q=state.query.trim().toLowerCase();return q?out.filter(d=>[d.title,d.meaning,d.example,d.translation,d.tag,d.extra,...(d.lines||[]).flat()].join(" ").toLowerCase().includes(q)):out;
+}
+function cardHTML(d,i){
+ const id=`${d.topicIndex}-${d.number}`;
+ if(state.part==="dialogues")return `<article class="card"><div class="cardtop"><div><h3>${d.title}</h3><div class="muted">${d.meaning}</div></div><span class="pill">${d.tag} · ${d.number}/100</span></div>${d.lines.map((l,j)=>`<div class="example"><b>${l[0]}</b><br><span>${l[1]}</span><div class="ipa">${l[2]}</div><small>${l[3]}</small><br><button class="sound" onclick="speak(${JSON.stringify(l[1]).replace(/</g,'\\u003c')})">🔊 Nghe câu này</button></div>`).join("")}<p class="muted">${d.extra}</p><button class="sound" onclick="speak(${JSON.stringify(d.lines.map(l=>l[1]).join(". ")).replace(/</g,'\\u003c')})">🔊 Nghe cả hội thoại</button></article>`;
+ return `<article class="card"><div class="cardtop"><div><h3>${d.title}</h3><div class="ipa">${d.ipa}</div></div><span class="pill">${d.tag} · ${d.number}/100</span></div><div class="meaning">${d.meaning}</div><button class="sound" onclick="speak(${JSON.stringify(d.title).replace(/</g,'\\u003c')})">🔊 Nghe tiếng Anh</button><div class="example"><b>Ví dụ:</b><em>${d.example}</em><small>${d.translation}</small><br><button class="sound" onclick="speak(${JSON.stringify(d.example).replace(/</g,'\\u003c')})">🔊 Nghe ví dụ</button></div><p class="muted">${d.extra}</p></article>`;
+}
+
+const quizBank=[
+ {q:"I ___ a teacher.",a:["am","is","are"],c:0,e:"I đi với am: I am a teacher."},
+ {q:"She ___ to work every day.",a:["go","goes","going"],c:1,e:"He/She/It ở hiện tại đơn: động từ thêm -s/-es."},
+ {q:"I ___ English now.",a:["study","am studying","studied"],c:1,e:"Now thường đi với hiện tại tiếp diễn: am/is/are + V-ing."},
+ {q:"How ___ are you?",a:["old","many","much"],c:0,e:"How old are you? = Bạn bao nhiêu tuổi?"},
+ {q:"There ___ two books on the table.",a:["is","are","am"],c:1,e:"There are đi với danh từ số nhiều."},
+ {q:"Yesterday, I ___ a movie.",a:["watch","watched","watching"],c:1,e:"Yesterday là dấu hiệu thường gặp của quá khứ đơn."},
+ {q:"You ___ wear a seat belt. It's important.",a:["should","are","does"],c:0,e:"Should dùng để đưa ra lời khuyên."},
+ {q:"This is ___ apple.",a:["a","an","the"],c:1,e:"An đứng trước âm nguyên âm; apple bắt đầu bằng âm nguyên âm."},
+ {q:"He speaks English ___.",a:["good","well","betterly"],c:1,e:"Well là trạng từ bổ nghĩa cho động từ speaks."},
+ {q:"If it rains, I ___ at home.",a:["stay","will stay","stayed"],c:1,e:"Câu điều kiện loại 1: If + hiện tại đơn, will + V."}
+];
+let quizIndex=0,quizScore=0,quizLocked=false;
+function renderQuiz(){
+ const q=quizBank[quizIndex];const area=$("learningArea");
+ area.innerHTML=`<h2>🎯 Kiểm tra kiến thức cơ bản</h2><p class="muted">10 câu hỏi ngắn về ngữ pháp và giao tiếp. Làm từng câu, xem giải thích ngay sau khi chọn.</p><div class="quiz-box"><div class="topicline"><b>Câu ${quizIndex+1}/10</b><span class="muted">Điểm: ${quizScore}</span></div><div class="progress-track"><div class="progress-fill" style="width:${quizIndex*10}%"></div></div><h3 style="margin-top:20px">${q.q}</h3><div id="quizOptions">${q.a.map((a,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="quizFeedback"></div><button id="quizNext" class="sound" style="display:none;margin-top:12px" onclick="nextQuiz()">${quizIndex===9?"Xem kết quả":"Câu tiếp theo →"}</button></div>`;
+}
+function answerQuiz(i){
+ if(quizLocked)return;quizLocked=true;const q=quizBank[quizIndex];if(i===q.c)quizScore++;
+ document.querySelectorAll(".quiz-option").forEach((b,j)=>{if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+ $("quizFeedback").innerHTML=`<div class="tip"><b>${i===q.c?"Chính xác! 🎉":"Chưa chính xác."}</b><br>${q.e}</div>`;$("quizNext").style.display="inline-block";
+}
+function nextQuiz(){
+ if(quizIndex===9){$("learningArea").innerHTML=`<div class="quiz-box"><h2>Hoàn thành bài luyện tập! 🎉</h2><p>Bạn trả lời đúng <b>${quizScore}/10</b> câu.</p><p>${quizScore>=8?"Rất tốt! Hãy thử luyện hội thoại và mở rộng từ vựng.":quizScore>=5?"Khá tốt! Ôn lại phần giải thích và thử lại nhé.":"Đừng nản lòng. Hãy học lại kiến thức căn bản rồi làm lại bài nhé."}</p><button class="sound" onclick="restartQuiz()">Làm lại bài kiểm tra</button></div>`;return;}
+ quizIndex++;quizLocked=false;renderQuiz();
+}
+function restartQuiz(){quizIndex=0;quizScore=0;quizLocked=false;renderQuiz();}
+function renderLearning(part){
+ const a=$("learningArea");a.classList.add("active");$("results").style.display="none";$("grammarArea").hidden=true;$("pager").style.display="none";$("sectionTitle").style.display="none";
+ $("controls").style.display="none";
+ if(part==="practice"){renderQuiz();return;}
+ if(part==="roadmap"){
+ a.innerHTML=`<h2>🧭 Lộ trình 30 ngày cho người mất gốc</h2><p>Học 25–35 phút mỗi ngày. Mục tiêu là hình thành nền tảng và dám nói câu đơn giản, không cần học thuộc quá nhiều trong một buổi.</p>
+ <div class="feature-grid">
+ <div class="feature"><div class="tag">TUẦN 1 · NGÀY 1–7</div><h3>Làm quen từ con số 0</h3><p>Bảng chữ cái, âm cơ bản, đại từ, to be, chào hỏi, giới thiệu bản thân, số đếm và thời gian.</p><b>Mục tiêu:</b> Tự giới thiệu 5–7 câu.</div>
+ <div class="feature"><div class="tag">TUẦN 2 · NGÀY 8–14</div><h3>Xây câu đơn giản</h3><p>Danh từ, động từ, tính từ, hiện tại đơn, câu hỏi WH-, phủ định, gia đình, công việc và thói quen.</p><b>Mục tiêu:</b> Nói về bản thân và một ngày thường nhật.</div>
+ <div class="feature"><div class="tag">TUẦN 3 · NGÀY 15–21</div><h3>Giao tiếp tình huống</h3><p>Gọi món, mua sắm, hỏi đường, nhờ giúp đỡ, đặt lịch, hiện tại tiếp diễn và quá khứ đơn.</p><b>Mục tiêu:</b> Thực hiện hội thoại ngắn 4–6 lượt.</div>
+ <div class="feature"><div class="tag">TUẦN 4 · NGÀY 22–30</div><h3>Mở rộng phản xạ</h3><p>Tương lai, modal verbs, so sánh, nghe chép câu ngắn, kể chuyện và luyện nói theo chủ đề.</p><b>Mục tiêu:</b> Nói liên tục 1–2 phút về chủ đề quen thuộc.</div>
+ <div class="feature"><div class="tag">MỖI NGÀY</div><h3>Công thức học 30 phút</h3><p>5 phút ôn cũ · 10 phút từ/cấu trúc mới · 10 phút nghe và nhắc lại · 5 phút tự nói hoặc viết.</p></div>
+ <div class="feature"><div class="tag">NGUYÊN TẮC</div><h3>Học ít nhưng đều</h3><p>Ưu tiên câu dùng được ngay. Đọc thành tiếng, thay thông tin bằng cuộc sống thật của bạn và ôn lặp lại.</p></div></div>
+ <div class="tip"><b>Thứ tự ưu tiên ngữ pháp:</b> To be → hiện tại đơn → câu hỏi/phủ định → hiện tại tiếp diễn → quá khứ đơn → tương lai đơn → các thì và cấu trúc mở rộng.</div>`;
+ }
+ if(part==="pronunciation"){
+ a.innerHTML=`<h2>🗣️ Phát âm và phản xạ nói</h2><p>Luyện nghe – nhắc lại theo cụm, không đọc từng chữ rời rạc. Bấm nút để nghe mẫu bằng giọng đọc có sẵn trên thiết bị.</p>
+ <div class="lesson-list">
+ <div class="lesson"><h3>1. Chào hỏi</h3><p>Hello! How are you?</p><p class="muted">Xin chào! Bạn khỏe không?</p><button onclick="speak('Hello! How are you?')">🔊 Nghe mẫu</button></div>
+ <div class="lesson"><h3>2. Giới thiệu</h3><p>My name is ___. I’m from Vietnam.</p><p class="muted">Tên tôi là ___. Tôi đến từ Việt Nam.</p><button onclick="speak('My name is ___. I am from Vietnam.')">🔊 Nghe mẫu</button></div>
+ <div class="lesson"><h3>3. Khi không hiểu</h3><p>Could you say that again, please?</p><p class="muted">Bạn có thể vui lòng nói lại không?</p><button onclick="speak('Could you say that again, please?')">🔊 Nghe mẫu</button></div>
+ <div class="lesson"><h3>4. Nói chậm hơn</h3><p>Could you speak more slowly?</p><p class="muted">Bạn có thể nói chậm hơn không?</p><button onclick="speak('Could you speak more slowly?')">🔊 Nghe mẫu</button></div>
+ <div class="lesson"><h3>5. Nêu ý kiến</h3><p>I think so. / I don't think so.</p><p class="muted">Tôi nghĩ vậy. / Tôi không nghĩ vậy.</p><button onclick="speak('I think so. I do not think so.')">🔊 Nghe mẫu</button></div>
+ <div class="lesson"><h3>6. Kết thúc cuộc trò chuyện</h3><p>It was nice talking to you.</p><p class="muted">Nói chuyện với bạn thật vui.</p><button onclick="speak('It was nice talking to you.')">🔊 Nghe mẫu</button></div>
+ </div><div class="tip"><b>Kỹ thuật shadowing:</b> Nghe một câu → dừng lại → nhắc lại bắt chước nhịp điệu → nghe lần nữa → tự nói không nhìn mẫu. Lặp 3–5 lần mỗi câu.</div>`;
+ }
+}
+function render(){
+ const learning=["roadmap","practice","pronunciation"].includes(state.part);
+ $("learningArea").classList.remove("active");$("learningArea").innerHTML="";
+ $("results").style.display=learning?"none":"grid";$("grammarArea").hidden=state.part!=="grammar";
+ $("pager").style.display=state.part==="grammar"||learning?"none":"flex";
+ $("controls").style.display=learning?"none":"grid";$("sectionTitle").style.display=learning?"none":"flex";
+ if(learning){renderLearning(state.part);return;}
+ if(state.part==="grammar"){ $("sectionTitle").textContent="Phần 4 · Ngữ pháp từ A–Z";renderGrammar();return;}
+ const names={vocab:"Phần 1 · Từ vựng tiếng Anh",sentences:"Phần 2 · Câu giao tiếp thông dụng",dialogues:"Phần 3 · Hội thoại theo tình huống"};
+ $("sectionTitle").textContent=names[state.part];const data=allItems();const pages=Math.max(1,Math.ceil(data.length/state.size));state.page=Math.min(state.page,pages);
+ $("count").textContent=`${data.length.toLocaleString("vi-VN")} mục phù hợp`;const start=(state.page-1)*state.size;
+ $("results").innerHTML=data.slice(start,start+state.size).map(cardHTML).join("")||'<div class="card">Không tìm thấy nội dung. Hãy thử từ khóa khác.</div>';
+ $("pageInfo").textContent=`Trang ${state.page}/${pages}`;$("prev").disabled=state.page<=1;$("next").disabled=state.page>=pages;
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ state.part=b.dataset.part;state.page=1;state.query="";$("search").value="";state.topic="all";
+ if(state.part==="grammar")setGrammarTopics();else populateTopics();
+ render();
+}));
+$("topic").addEventListener("change",e=>{state.topic=e.target.value;state.page=1;render();});
+$("search").addEventListener("input",e=>{state.query=e.target.value;state.page=1;render();});
+$("pageSize").addEventListener("change",e=>{state.size=Number(e.target.value);state.page=1;render();});
+$("prev").addEventListener("click",()=>{state.page--;render();});
+$("next").addEventListener("click",()=>{state.page++;render();});
+populateTopics();buildTopicCatalog();render();
+</script></body></html>
